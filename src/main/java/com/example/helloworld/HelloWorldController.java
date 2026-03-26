@@ -17,6 +17,9 @@ public class HelloWorldController {
 
     @GetMapping("/hello")
     public String hello(@RequestParam(required = false) String name) {
+        if (name != null && name.length() > 50) {
+            throw new InvalidNameException("Name must not exceed 50 characters");
+        }
         return helloWorldService.greet(name);
     }
 }
