@@ -1,6 +1,6 @@
 # Hello World — Spring Boot + Java 21
 
-A minimal Spring Boot project demonstrating a REST endpoint, a service layer, and full JUnit 5 test coverage.
+A minimal Spring Boot project demonstrating REST endpoints, a service layer, and full JUnit 5 test coverage.
 
 ## Tech Stack
 
@@ -20,39 +20,68 @@ hello-world-spring/
     ├── main/
     │   ├── java/com/example/helloworld/
     │   │   ├── HelloWorldApplication.java   ← entry point
-    │   │   ├── HelloWorldController.java    ← REST controller
-    │   │   └── HelloWorldService.java       ← business logic
+    │   │   ├── HelloWorldController.java    ← REST controller (/api/hello)
+    │   │   ├── HelloWorldService.java       ← greeting logic
+    │   │   ├── InfoController.java          ← REST controller (/info)
+    │   │   └── InfoService.java             ← date/time logic
     │   └── resources/
     │       └── application.properties
     └── test/
         └── java/com/example/helloworld/
-            ├── HelloWorldServiceTest.java       ← unit tests
-            ├── HelloWorldControllerTest.java    ← MVC slice tests
-            └── HelloWorldApplicationTest.java   ← integration tests
+            ├── HelloWorldServiceTest.java
+            ├── HelloWorldControllerTest.java
+            ├── HelloWorldApplicationTest.java
+            ├── InfoServiceTest.java
+            └── InfoControllerTest.java
 ```
 
 ## Running the App
 
+> **Note:** No Maven wrapper is included. Maven must be installed locally.
+> If Maven is using a different Java version, set `JAVA_HOME` explicitly:
+> ```bash
+> export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+> ```
+
 ```bash
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 
-Then call the endpoint:
+The app starts on `http://localhost:8080`.
+
+## API Endpoints
+
+### GET /api/hello
+
+Returns a greeting. Accepts an optional `name` query parameter.
 
 ```bash
-# Default greeting
 curl http://localhost:8080/api/hello
 # → Hello, World!
 
-# Personalised greeting
 curl "http://localhost:8080/api/hello?name=Alice"
 # → Hello, Alice!
+```
+
+### GET /info
+
+Returns the current server date and time in `yyyy-MM-dd HH:mm:ss` format.
+
+```bash
+curl http://localhost:8080/info
+# → 2026-03-26 16:00:00
 ```
 
 ## Running Tests
 
 ```bash
-./mvnw test
+mvn test
+```
+
+To run a single test class:
+
+```bash
+mvn -Dtest=InfoServiceTest test
 ```
 
 ## Test Coverage
@@ -61,4 +90,6 @@ curl "http://localhost:8080/api/hello?name=Alice"
 |-------|-----------|------|
 | `HelloWorldService` | `HelloWorldServiceTest` | Unit |
 | `HelloWorldController` | `HelloWorldControllerTest` | MVC slice (`@WebMvcTest`) |
+| `InfoService` | `InfoServiceTest` | Unit |
+| `InfoController` | `InfoControllerTest` | MVC slice (`@WebMvcTest`) |
 | Full app | `HelloWorldApplicationTest` | Integration (`@SpringBootTest`) |
