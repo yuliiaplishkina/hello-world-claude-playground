@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(ls -la /Users/shpulka/Desktop/hello-world-spring/mvnw*)"
-    ]
-  }
-}
